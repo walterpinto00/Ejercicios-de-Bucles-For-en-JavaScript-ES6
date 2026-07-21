@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+/* Variables de CSS para controlar los colores fácilmente */
+:root {
+    --bg-color: #0f172a;        /* Fondo principal oscuro */
+    --card-bg: #1e293b;         /* Fondo de las tarjetas */
+    --text-main: #f8fafc;       /* Texto blanco principal */
+    --accent: #3b82f6;          /* Azul vibrante para botones */
+    --accent-hover: #2563eb;    /* Azul más oscuro para el hover */
+    --result-bg: #0b1120;       /* Fondo de la caja de resultados */
+    --result-text: #10b981;     /* Verde estilo consola para las respuestas */
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+   
+    background: linear-gradient(to right, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text; 
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 50px;
+}
+
+.grid {
+    display: grid;
+    /* Las tarjetas se adaptan solas al tamaño de la pantalla */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    /* Transición suave para el efecto hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efecto cuando pasas el ratón sobre una tarjeta */
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Efecto de clic en el botón */
+button:active {
+    transform: scale(0.97);
+}
+
+.resultado {
+    margin-top: auto; /* Empuja el resultado hacia abajo si la tarjeta crece */
+    padding: 15px;
+    background-color: var(--result-bg);
+    color: var(--result-text);
+    border-radius: 8px;
+    min-height: 40px;
+    /* Fuente de programación para los resultados */
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    white-space: pre-line;
+    border-left: 4px solid var(--accent);
+    overflow-x: auto; }
